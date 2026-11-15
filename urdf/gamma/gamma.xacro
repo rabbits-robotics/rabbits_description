@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <!--
-  gamma（2026 年機）の URDF。脚は 4 節リンクの実寸（config/gamma_linkage.yaml）、首と胴体は仮（箱と円筒）。
+  gamma（2026 年機）の URDF。脚と首は実寸（config/gamma_linkage.yaml）、メッシュは meshes/gamma。
   メッシュは README「gamma のメッシュの座標系」の約束で書き出したら差し替える。
   base 原点 = 4 本の脚モータ軸を含む水平面と首 Yaw 軸の交点。x 前、y 左、z 上。
   軸の向きは設計書（rabbits_sim docs/superpowers/specs/2026-10-24-gamma-sim-design.md 5 章）の規約で確定:
@@ -25,8 +25,6 @@
   <xacro:property name="body_size_xy" value="0.24" />
   <xacro:property name="body_height" value="0.08" />
   <xacro:property name="body_center_z" value="-0.02" />   <!-- 脚モータ軸の面を跨ぐ -->
-  <xacro:property name="neck_camera_offset" value="0.04" />
-  <xacro:property name="neck_imu_offset" value="0.03" />  <!-- カメラの後ろ。基板の位置が決まったら更新 -->
 
   <xacro:gamma_body size_xy="${body_size_xy}" height="${body_height}" center_z="${body_center_z}" />
 
@@ -36,8 +34,7 @@
   <xacro:gamma_leg prefix="right_back" azimuth="${-3 * pi / 4}" L="${L}" />
   <xacro:gamma_leg prefix="left_back" azimuth="${3 * pi / 4}" L="${L}" />
 
-  <!-- 首。Yaw 原点は実寸、Pitch / Roll は同じ点（仮） -->
+  <!-- 首。Yaw 原点 = base 原点、Pitch 軸は P（Yaw 軸の真上）、ロール軸は無し。カメラと IMU は P からの位置 -->
   <xacro:gamma_neck mount_z="${L['yaw_origin_z']}" yaw_height="${L['neck_pitch_z']}"
-                    pitch_offset="0" camera_offset="${neck_camera_offset}"
-                    imu_offset="${neck_imu_offset}" />
+                    camera="${L['neck_camera']}" imu="${L['neck_imu']}" />
 </robot>

@@ -1,14 +1,15 @@
 <?xml version="1.0"?>
 <!--
-  gamma の首 3 軸（寸法は仮。CAD 確認後に差し替え）。
-  yaw_joint（z、continuous）→ pitch_joint（y、revolute）→ roll_joint（x、revolute）→ camera_link（固定。カメラ）→ imu_link（固定）。
+  gamma の首。寸法は CAD（mech_ws/gamma_proto3、2026-11-15）。メッシュは meshes/gamma/neck_yaw.STL（原点 O）と neck_pitch.STL（原点 P）。
+  yaw_joint（z、continuous）→ pitch_joint（y、revolute）→ roll_joint（x、寸法 0 の論理関節）→ camera_link / imu_link（固定）。
+  Yaw 原点 = base 原点（mount_z = 0）。Pitch 軸は Yaw 軸の真上 yaw_height の点 P。ロール軸は無い（ファームが 0 を返す）ので
+  roll_joint は P に重ね、カメラと IMU は P からの位置 camera / imu（[x 前, z 上]、y = 0）で置く。
   imu_link の向きは camera_link と同じ（回転なし）。軸の入れ替えはファームが BNO055 のレジスタで済ませ、imu/data を
-  カメラ座標系で出すので、TF で二重に回さない。位置は仮（カメラの後ろ imu_offset）。
-  pitch / roll は論理関節（ファームが差動リンクの 2 モータ角から求めた値）。ロール軸を後回しにする間は 0 が来る。
-  符号は REP-103: yaw 左が正、pitch 前が下がると正、roll 右が下がると正。
+  カメラ座標系で出すので、TF で二重に回さない。
+  符号は REP-103: yaw 左が正、pitch 前が下がると正（可動角 −15°（見上げ）〜 +30°（見下ろし））、roll 右が下がると正。
 -->
 <robot xmlns:xacro="http://ros.org/wiki/xacro">
-  <xacro:macro name="gamma_neck" params="mount_z yaw_height pitch_offset camera_offset imu_offset">
+  <xacro:macro name="gamma_neck" params="mount_z yaw_height camera imu">
     <joint name="yaw_joint" type="continuous">
       <parent link="base_link" />
       <child link="yaw_link" />
@@ -17,77 +18,66 @@
     </joint>
     <link name="yaw_link">
       <visual>
-        <origin xyz="0 0 ${yaw_height / 2}" rpy="0 0 0" />
+        <origin xyz="0 0 0" rpy="0 0 0" />
         <geometry>
-          <cylinder radius="0.04" length="${yaw_height}" />
+          <mesh filename="package://rabbits_description/meshes/gamma/neck_yaw.STL" scale="0.001 0.001 0.001" />
         </geometry>
         <material name="rabbits_orange" />
       </visual>
     </link>
 
+    <!-- pitch_link のフレームは脚と同じ約束「z = 関節の回転軸、x = ゼロ姿勢での向き」: x 前、y 下、z 左（= メッシュ neck_pitch.STL の座標系）。
+         親（yaw_link、x 前・y 左・z 上）から x まわりに −90° 回す。z（左）まわりの正回転 = 前が下がる = REP-103 の正のピッチ -->
     <joint name="pitch_joint" type="revolute">
       <parent link="yaw_link" />
       <child link="pitch_link" />
-      <origin xyz="0 0 ${yaw_height}" rpy="0 0 0" />
-      <axis xyz="0 1 0" />
+      <origin xyz="0 0 ${yaw_height}" rpy="${-pi / 2} 0 0" />
+      <axis xyz="0 0 1" />
       <limit lower="${-pi / 12}" upper="${pi / 6}" effort="5" velocity="10" />
     </joint>
     <link name="pitch_link">
+      <!-- Pitch で回る部品すべて（カメラ、gamma_turret 基板、プレート）。原点 P、ピッチ 0 で書き出し。軸はリンクと同じ -->
       <visual>
-        <origin xyz="${pitch_offset / 2} 0 0" rpy="0 0 0" />
+        <origin xyz="0 0 0" rpy="0 0 0" />
         <geometry>
-          <sphere radius="0.02" />
+          <mesh filename="package://rabbits_description/meshes/gamma/neck_pitch.STL" scale="0.001 0.001 0.001" />
         </geometry>
-        <material name="rabbits_orange" />
+        <material name="rabbits_grey" />
       </visual>
     </link>
 
+    <!-- ロール軸は無い。論理関節として残し（ファームは 0 を返す）、Pitch と同じ点に置く。軸は前向き x（pitch_link のフレームのまま） -->
     <joint name="roll_joint" type="revolute">
       <parent link="pitch_link" />
       <child link="roll_link" />
-      <origin xyz="${pitch_offset} 0 0" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <axis xyz="1 0 0" />
       <limit lower="${-pi / 6}" upper="${pi / 6}" effort="5" velocity="10" />
     </joint>
-    <link name="roll_link">
-      <visual>
-        <origin xyz="0 0 0" rpy="0 0 0" />
-        <geometry>
-          <box size="0.04 0.08 0.04" />
-        </geometry>
-        <material name="rabbits_orange" />
-      </visual>
-    </link>
+    <link name="roll_link" />
 
+    <!-- カメラ。camera_link は REP-103 の本体系（x 前・y 左・z 上）、camera_optical_frame は光学系（z = 視線方向、x 右、y 下）。
+         親（roll_link）のフレームは x 前・y 下・z 左なので、P からの [x 前, z 上] を (x, −z, 0) に置き、x まわりに +90° 戻す -->
     <joint name="camera_joint" type="fixed">
       <parent link="roll_link" />
       <child link="camera_link" />
-      <origin xyz="${camera_offset} 0 0" rpy="0 0 0" />
+      <origin xyz="${camera[0]} ${-camera[1]} 0" rpy="${pi / 2} 0 0" />
     </joint>
-    <link name="camera_link">
-      <visual>
-        <origin xyz="0 0 0" rpy="0 0 0" />
-        <geometry>
-          <box size="0.02 0.03 0.02" />
-        </geometry>
-        <material name="rabbits_dark" />
-      </visual>
-    </link>
-
-    <!-- IMU（BNO055、gamma_turret 基板上）。bridge の imu/data の frame_id -->
-    <joint name="imu_joint" type="fixed">
+    <link name="camera_link" />  <!-- 形はメッシュにある。TF だけ -->
+    <joint name="camera_optical_joint" type="fixed">
       <parent link="camera_link" />
-      <child link="imu_link" />
-      <origin xyz="${-imu_offset} 0 0" rpy="0 0 0" />
+      <child link="camera_optical_frame" />
+      <origin xyz="0 0 0" rpy="${-pi / 2} 0 ${-pi / 2}" />
     </joint>
-    <link name="imu_link">
-      <visual>
-        <origin xyz="0 0 0" rpy="0 0 0" />
-        <geometry>
-          <box size="0.01 0.015 0.003" />
-        </geometry>
-        <material name="rabbits_blue" />
-      </visual>
-    </link>
+    <link name="camera_optical_frame" />
+
+    <!-- IMU（BNO055、gamma_turret 基板上。基板は Pitch 側）。bridge の imu/data の frame_id。
+         向きは camera_link と同じ（ファームが BNO055 の軸付け替えレジスタでカメラ系にして出す） -->
+    <joint name="imu_joint" type="fixed">
+      <parent link="roll_link" />
+      <child link="imu_link" />
+      <origin xyz="${imu[0]} ${-imu[1]} 0" rpy="${pi / 2} 0 0" />
+    </joint>
+    <link name="imu_link" />  <!-- 同上 -->
   </xacro:macro>
 </robot>
