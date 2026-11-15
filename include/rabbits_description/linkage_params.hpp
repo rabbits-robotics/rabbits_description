@@ -19,6 +19,7 @@ struct FootprintParams
   float leg_radius;       // base 原点から脚モータ軸 M までの水平距離 [m]
   float wheel_radius;     // [m]
   double leg_azimuth[4];  // 各脚の方位角 [rad]（車体 x から左回り）FR, FL, BR, BL
+  float leg_axis_z;       // base 原点から脚モータ軸の水平面までの高さ [m]（base 原点 = CAD 原点。gamma は +0.0315）
 };
 
 // linkage.crank_length, crank_angle_zero, coupler_length, bar_length,
@@ -28,7 +29,7 @@ rabcl::LegLinkageConfig LoadLegLinkage(rclcpp::Node & node);
 // LoadLegLinkage + linkage.drop_min, drop_max, tilt_radius, leg_azimuth[4]
 rabcl::BodyPostureConfig LoadBodyPosture(rclcpp::Node & node);
 
-// linkage.leg_radius, wheel_radius, leg_azimuth[4]
+// linkage.leg_radius, leg_axis_z, wheel_radius, leg_azimuth[4]
 FootprintParams LoadFootprintParams(rclcpp::Node & node);
 
 }  // namespace rabbits_description

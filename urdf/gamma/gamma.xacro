@@ -2,7 +2,7 @@
 <!--
   gamma（2026 年機）の URDF。脚と首は実寸（config/gamma_linkage.yaml）、メッシュは meshes/gamma。
   メッシュは README「gamma のメッシュの座標系」の約束で書き出したら差し替える。
-  base 原点 = 4 本の脚モータ軸を含む水平面と首 Yaw 軸の交点。x 前、y 左、z 上。
+  base 原点 = CAD（mech_ws/gamma_proto3）の原点 = 首 Yaw 軸上の点。x 前、y 左、z 上。脚モータ軸の水平面はその leg_axis_z（31.5 mm）上。
   軸の向きは設計書（rabbits_sim docs/superpowers/specs/2026-10-24-gamma-sim-design.md 5 章）の規約で確定:
     車輪は車輪リンクの z 軸が回転軸で z 正が機体の外側、脚は角度 0 が最下点で増えると車体が上がる。
   関節名は rabbits_bridge の config/gamma.yaml の joints（関節番号順）と同じ:
@@ -24,7 +24,7 @@
   <!-- 仮の寸法 [m]（胴体の箱と首） -->
   <xacro:property name="body_size_xy" value="0.24" />
   <xacro:property name="body_height" value="0.08" />
-  <xacro:property name="body_center_z" value="-0.02" />   <!-- 脚モータ軸の面を跨ぐ -->
+  <xacro:property name="body_center_z" value="0.0115" />   <!-- 脚モータ軸の面（+31.5 mm）を跨ぐ -->
 
   <xacro:gamma_body size_xy="${body_size_xy}" height="${body_height}" center_z="${body_center_z}" />
 

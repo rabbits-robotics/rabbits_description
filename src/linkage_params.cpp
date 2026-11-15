@@ -86,6 +86,7 @@ FootprintParams LoadFootprintParams(rclcpp::Node & node)
 {
   FootprintParams p = {};
   p.leg_radius = RequireFloat(node, "linkage.leg_radius");
+  p.leg_axis_z = RequireFloat(node, "linkage.leg_axis_z");
   p.wheel_radius = RequireFloat(node, "linkage.wheel_radius");
   const std::vector<double> az = RequireArray(node, "linkage.leg_azimuth", 4);
   for (size_t i = 0; i < 4; ++i) {

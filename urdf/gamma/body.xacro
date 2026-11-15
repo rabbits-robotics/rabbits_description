@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<!-- gamma の胴体（meshes/gamma/base.STL、mm、原点 = 脚モータ軸の水平面 × Yaw 軸、x 前・y 左・z 上）。
-     collision 用の箱は仮（center_z は脚モータ軸の面からの中心のずれ） -->
+<!-- gamma の胴体（meshes/gamma/base.STL、mm、原点 = base 原点 = CAD の原点、x 前・y 左・z 上）。
+     collision 用の箱は仮（center_z は base 原点からの中心のずれ） -->
 <robot xmlns:xacro="http://ros.org/wiki/xacro">
   <xacro:macro name="gamma_body" params="size_xy height center_z">
     <link name="base_link">

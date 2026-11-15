@@ -44,6 +44,17 @@ TEST(Footprint, ContactPointsUseRadiusAzimuthAndDrop)
   EXPECT_NEAR(c.p[3][0], r * std::cos(3 * M_PI / 4), 1e-6);
 }
 
+TEST(Footprint, ContactPointsStartFromLegAxisHeight)
+{
+  // 脚モータ軸が base 原点より上にある（CAD 原点が胴体の下の方）と、接地点もその分だけ上
+  rabbits_description::FootprintParams params = Params();
+  params.leg_axis_z = 0.0315f;
+  const rabcl::LegPose pose[4] = {Pose(0.1f), Pose(0.1f), Pose(0.1f), Pose(0.1f)};
+  const auto c = rabbits_description::ContactPointsOf(pose, params);
+  EXPECT_NEAR(c.p[0][2], 0.0315 - 0.1 - 0.0375, 1e-6);
+  EXPECT_NEAR(c.p[2][2], 0.0315 - 0.1 - 0.0375, 1e-6);
+}
+
 TEST(Footprint, PlaneIsLevelWhenDropsAreEqual)
 {
   const rabcl::LegPose pose[4] = {Pose(0.1f), Pose(0.1f), Pose(0.1f), Pose(0.1f)};

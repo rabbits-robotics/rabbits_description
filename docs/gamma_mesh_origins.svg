@@ -180,7 +180,7 @@
 <text x="10" y="20" font-size="15" font-weight="bold">base.stl / neck_*.stl（機体座標系）</text>
 <rect x="128.0" y="336.0" width="384.0" height="256.0" fill="#eee" stroke="#999"/>
 <line x1="16.0" y1="448.0" x2="624.0" y2="448.0" stroke="#888" stroke-dasharray="4,3"/>
-<text x="16" y="444" fill="#666">脚モータ軸の水平面（z = 0）</text>
+<text x="16" y="444" fill="#666">脚モータ軸の水平面（z = +31.5。base 原点はベースプレート底面、2026-11-15 変更）</text>
 <line x1="320.0" y1="640.0" x2="320.0" y2="192.0" stroke="#888" stroke-dasharray="4,3"/>
 <text x="326" y="198" fill="#666">Yaw 軸</text>
 <circle cx="112.0" cy="448.0" r="5" fill="#444"/>
@@ -193,7 +193,7 @@
 <circle cx="320.0" cy="529.6" r="4" fill="#06c"/><text x="328" y="534" fill="#06c" font-weight="bold">neck_yaw.stl の原点（z = −25.5）</text>
 <circle cx="320.0" cy="125.1" r="4" fill="#06c"/><text x="328" y="129" fill="#06c" font-weight="bold">neck_pitch / neck_camera の原点</text><text x="328" y="143" fill="#06c">（Yaw 原点の 126.4 上、z = +100.9）</text>
 <line x1="320.0" y1="529.6" x2="320.0" y2="125.1" stroke="#06c" stroke-width="2"/>
-<text x="10" y="580" fill="#333">base.stl: 胴体 + 固定部品。原点 = 脚モータ軸の水平面 × Yaw 軸。x 前、y 左、z 上</text>
+<text x="10" y="580" fill="#333">base.stl: 胴体 + 固定部品。原点 = CAD 原点（ベースプレート底面 × Yaw 軸）。x 前、y 左、z 上。首の寸法は gamma_neck_dims.svg が正</text>
 <text x="10" y="596" fill="#333">neck_*.stl: 同じ向き（x 前、y 左、z 上）で、原点だけ青い点に</text>
 </g>
 </svg>

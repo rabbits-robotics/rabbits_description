@@ -3,6 +3,7 @@
 # 値の出どころは rabcl の docs/superpowers/specs/2026-10-25-gamma-leg-linkage-design.md 2 章（CAD、2026-10-25）。
 # - URDF（urdf/gamma/gamma.xacro）が xacro.load_yaml で読む
 # - linkage_state_publisher（ミキサー）と rabbits_sim の gamma_fake_node が ROS パラメータとして読む（/** でどのノード名でも可）
+# base 原点 = CAD（gamma_proto3）の原点 = 首 Yaw 軸上。脚モータ軸の水平面はその leg_axis_z 上（2026-11-15 に変更。それまでは脚モータ軸の面が原点だった）
 # 脚 1 本の面内 2 次元: 原点 = 脚モータ軸 M、x = 半径方向の外向き、z = 上。θ = 0 がメカスト（車高が最も低い）
 /**:
   ros__parameters:
@@ -20,12 +21,13 @@
       coupler_dir_zero: -1.4024    # ψ0: ゼロ姿勢での連結リンクの向き K → J（−80.35°。同上）
       drop_min: 0.06906            # 車高 0 の車輪の下がり（θ = 0.15 rad）
       drop_max: 0.11527            # 車高 1（θ = 1.42 rad）
-      leg_radius: 0.092            # base 原点（脚モータ軸の水平面 × Yaw 軸）から M までの水平距離
+      leg_radius: 0.092            # base 原点（Yaw 軸上）から M までの水平距離
+      leg_axis_z: 0.0315           # base 原点（= CAD gamma_proto3 の原点）から脚モータ軸の水平面までの高さ（CAD 実測 2026-11-15）。脚の関節と接地点の計算が使う
       tilt_radius: 0.164           # 車体中心から車輪の接地点まで（r + W.x、中間の車高）
       leg_azimuth: [-0.7854, 0.7854, -2.3562, 2.3562]   # 各脚の方位角（車体 x から左回り）FR, FL, BR, BL。BodyPosture と接地点の計算が使う
       wheel_radius: 0.0375         # φ75
       wheel_width: 0.013
-      yaw_origin_z: 0.0            # 首 Yaw 原点 = base 原点（2026-11-15 決定）
+      yaw_origin_z: 0.0            # 首 Yaw 原点 = base 原点 = CAD 原点（2026-11-15 決定。base.STL / neck_yaw.STL の原点もここ）
       neck_pitch_z: 0.0944         # Yaw 原点 → Pitch 軸上の点 P（Yaw 軸の真上。CAD gamma_proto3、2026-11-15）。ロール軸は無く roll_joint も P
       neck_camera: [0.059, 0.099]  # P → カメラのレンズ中心 [x 前, z 上]（y = 0）
       neck_imu: [-0.0826, 0.0873]  # P → BNO055 チップ [x 前, z 上]（y = 0。gamma_turret 基板は Pitch 側。x は CAD 読みで少し誤差あり）

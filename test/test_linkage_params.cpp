@@ -29,6 +29,7 @@ std::map<std::string, rclcpp::ParameterValue> GammaParams()
     {"linkage.drop_max", rclcpp::ParameterValue(0.11527)},
     {"linkage.tilt_radius", rclcpp::ParameterValue(0.164)},
     {"linkage.leg_radius", rclcpp::ParameterValue(0.092)},
+    {"linkage.leg_axis_z", rclcpp::ParameterValue(0.0315)},
     {"linkage.wheel_radius", rclcpp::ParameterValue(0.0375)},
     {"linkage.leg_azimuth",
       rclcpp::ParameterValue(std::vector<double>{-0.7854, 0.7854, -2.3562, 2.3562})},
@@ -99,6 +100,7 @@ TEST_F(LinkageParamsTest, LoadFootprintParamsReadsRadiiAndAzimuth)
   auto node = std::make_shared<rclcpp::Node>("t", GammaOptions());
   const auto p = rabbits_description::LoadFootprintParams(*node);
   EXPECT_FLOAT_EQ(p.leg_radius, 0.092f);
+  EXPECT_FLOAT_EQ(p.leg_axis_z, 0.0315f);
   EXPECT_FLOAT_EQ(p.wheel_radius, 0.0375f);
   EXPECT_DOUBLE_EQ(p.leg_azimuth[0], -0.7854);
   EXPECT_DOUBLE_EQ(p.leg_azimuth[3], 2.3562);

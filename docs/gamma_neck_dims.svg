@@ -6,7 +6,7 @@
 </defs>
 <rect width="100%" height="100%" fill="white"/>
 <text x="16" y="26" font-size="17" font-weight="bold">gamma 首まわり: URDF に要る寸法（mm）とメッシュの原点</text>
-<text x="16" y="48" fill="#444">ゼロ姿勢 = 首が正面を向き、カメラが水平。base 原点 O = 脚モータ軸 4 本を含む水平面 × Yaw 軸。x 前・y 左・z 上。赤 = 教えてほしい値、灰 = 今の仮の値。</text>
+<text x="16" y="48" fill="#444">ゼロ姿勢 = 首が正面を向き、カメラが水平。base 原点 O = CAD（gamma_proto3）の原点 = ベースプレートの底面 × Yaw 軸（脚モータ軸の面はその 31.5 mm 上）。x 前・y 左・z 上。赤 = CAD から読む値。</text>
 
 <!-- ============ 側面図 ============ -->
 <g>
@@ -23,7 +23,7 @@
 <text x="200" y="572" fill="#777">胴体（base.stl）</text>
 <!-- 脚モータ軸の水平面 z = 0 -->
 <line x1="150" y1="440" x2="560" y2="440" stroke="#999" stroke-dasharray="6 4"/>
-<text x="150" y="434" fill="#777">脚モータ軸の水平面（z = 0）</text>
+<text x="150" y="434" fill="#777">脚モータ軸の水平面（z = +31.5、O はベースプレート底面）</text>
 <circle cx="285" cy="440" r="14" fill="none" stroke="#999" stroke-width="1.5"/>
 <circle cx="415" cy="440" r="14" fill="none" stroke="#999" stroke-width="1.5"/>
 <!-- Yaw 軸 -->
@@ -33,7 +33,7 @@
 <circle cx="350" cy="440" r="5" fill="#000"/>
 <text x="360" y="455" font-weight="bold">O（base 原点）</text>
 <!-- Y: yaw origin -->
-<text x="360" y="474" fill="#06c" font-weight="bold">= Y（Yaw 原点）= neck_yaw.stl の原点（2026-11-15 決定: O と同じ点）</text>
+<text x="360" y="474" fill="#06c" font-weight="bold">= Y（Yaw 原点）= base.stl / neck_yaw.stl の原点（2026-11-15 決定: O = CAD 原点）</text>
 
 <!-- Yaw で回る部品（柱） -->
 <rect x="322" y="200" width="56" height="200" rx="8" fill="#ffe9c9" stroke="#c80" stroke-width="1.5"/>

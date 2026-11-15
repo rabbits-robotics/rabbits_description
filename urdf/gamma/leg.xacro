@@ -5,7 +5,7 @@
 
   リンクのフレーム（メッシュの座標系と一致させる）: 各リンクは「z = その関節の回転軸、x = ゼロ姿勢でのリンクの長さ方向」。
     脚の面（x 外向き、z_up 上、y_left = z_up × x）で、回転軸 = y_left。z 軸は右ねじで回すとリンクの先が下がる向き。
-    胴体に付く関節の origin は rpy = (−π/2, −a, azimuth)（a = ゼロ姿勢でのリンクの向き、+x から上向き正）。
+    胴体に付く関節の origin は rpy = (−π/2, −a, azimuth)（a = ゼロ姿勢でのリンクの向き、+x から上向き正）、z は脚モータ軸の面 leg_axis_z から。
     base_link
      ├─ <p>_leg_joint   （M、x はクランクの向き α0。値 θ = joint_states の脚モータ角、0 = 車高が最も低い）→ crank_link
      │    └─ <p>_coupler_joint（K、x は連結リンクの向き。派生: ゼロ姿勢からの変化分）→ coupler_link（先端 J は閉じない）
@@ -25,12 +25,13 @@
     <xacro:property name="Lr" value="${L['coupler_length']}" />
     <xacro:property name="Lb" value="${L['bar_length']}" />
     <xacro:property name="r" value="${L['leg_radius']}" />
+    <xacro:property name="zm" value="${L['leg_axis_z']}" />  <!-- base 原点（CAD 原点）から脚モータ軸の面までの高さ -->
 
     <!-- クランク（脚モータの出力）: 原点 M、x = クランクの向き -->
     <joint name="${prefix}_leg_joint" type="revolute">
       <parent link="base_link" />
       <child link="${prefix}_crank_link" />
-      <origin xyz="${r * cos(azimuth)} ${r * sin(azimuth)} 0" rpy="${-pi / 2} ${-a0} ${azimuth}" />
+      <origin xyz="${r * cos(azimuth)} ${r * sin(azimuth)} ${zm}" rpy="${-pi / 2} ${-a0} ${azimuth}" />
       <axis xyz="0 0 1" />
       <limit lower="0" upper="${L['theta_max']}" effort="10" velocity="5" />
     </joint>
@@ -67,7 +68,7 @@
     <joint name="${prefix}_bar_joint" type="revolute">
       <parent link="base_link" />
       <child link="${prefix}_bar_link" />
-      <origin xyz="${(r + L['bar_pivot'][0]) * cos(azimuth)} ${(r + L['bar_pivot'][0]) * sin(azimuth)} ${L['bar_pivot'][1]}"
+      <origin xyz="${(r + L['bar_pivot'][0]) * cos(azimuth)} ${(r + L['bar_pivot'][0]) * sin(azimuth)} ${zm + L['bar_pivot'][1]}"
               rpy="${-pi / 2} ${-phi0} ${azimuth}" />
       <axis xyz="0 0 1" />
       <limit lower="${-pi}" upper="${pi}" effort="0" velocity="10" />
@@ -86,7 +87,7 @@
     <joint name="${prefix}_bar_lower_joint" type="revolute">
       <parent link="base_link" />
       <child link="${prefix}_bar_lower_link" />
-      <origin xyz="${(r + L['bar_pivot_lower'][0]) * cos(azimuth)} ${(r + L['bar_pivot_lower'][0]) * sin(azimuth)} ${L['bar_pivot_lower'][1]}"
+      <origin xyz="${(r + L['bar_pivot_lower'][0]) * cos(azimuth)} ${(r + L['bar_pivot_lower'][0]) * sin(azimuth)} ${zm + L['bar_pivot_lower'][1]}"
               rpy="${-pi / 2} ${-phi0} ${azimuth}" />
       <axis xyz="0 0 1" />
       <limit lower="${-pi}" upper="${pi}" effort="0" velocity="10" />

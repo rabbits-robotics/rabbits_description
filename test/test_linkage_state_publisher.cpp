@@ -43,6 +43,7 @@ protected:
       rclcpp::Parameter("linkage.wheel", std::vector<double>{0.0383, -0.044}),
       rclcpp::Parameter("linkage.theta_max", 1.5707963),
       rclcpp::Parameter("linkage.leg_radius", 0.092),
+      rclcpp::Parameter("linkage.leg_axis_z", 0.0315),
       rclcpp::Parameter("linkage.wheel_radius", 0.0375),
       rclcpp::Parameter("linkage.drop_min", 0.06906),
       rclcpp::Parameter("linkage.drop_max", 0.11527),
@@ -136,7 +137,7 @@ TEST_F(LinkageStatePublisherTest, FootprintIsLevelWhenLegsAreEqual)
   EXPECT_NEAR(f.roll, 0.0, 1e-6);
   EXPECT_NEAR(f.pitch, 0.0, 1e-6);
   EXPECT_NEAR(f.yaw, 0.0, 1e-6);
-  EXPECT_NEAR(f.height, 0.06906 + 0.0375, 1e-4);  // 車輪の下がり + 車輪半径
+  EXPECT_NEAR(f.height, 0.06906 + 0.0375 - 0.0315, 1e-4);  // 車輪の下がり + 車輪半径 − 脚モータ軸の高さ（base 原点はその下）
 }
 
 TEST_F(LinkageStatePublisherTest, FootprintRollsRightDownWhenRightLegsAreShallower)

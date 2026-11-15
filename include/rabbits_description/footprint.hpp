@@ -18,7 +18,7 @@ struct ContactPoints
 };
 
 // 接地点 = 車輪中心の真下 wheel_radius。
-// 水平距離 leg_radius + pose.wheel_x、方位 leg_azimuth[i]、z = −wheel_drop − wheel_radius
+// 水平距離 leg_radius + pose.wheel_x、方位 leg_azimuth[i]、z = leg_axis_z − wheel_drop − wheel_radius
 ContactPoints ContactPointsOf(const rabcl::LegPose pose[4], const FootprintParams & params);
 
 // 4 輪が同じ平面に接地するとした footprint: 対角線 (p0 − p3) × (p1 − p2) を上向きに揃えた法線、

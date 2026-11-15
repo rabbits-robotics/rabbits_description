@@ -22,7 +22,7 @@ ContactPoints ContactPointsOf(const rabcl::LegPose pose[4], const FootprintParam
     const double r = params.leg_radius + pose[i].wheel_x;
     c.p[i][0] = r * std::cos(params.leg_azimuth[i]);
     c.p[i][1] = r * std::sin(params.leg_azimuth[i]);
-    c.p[i][2] = -static_cast<double>(pose[i].wheel_drop) - params.wheel_radius;
+    c.p[i][2] = params.leg_axis_z - static_cast<double>(pose[i].wheel_drop) - params.wheel_radius;
   }
   return c;
 }
