@@ -4,7 +4,7 @@
   <name>rabbits_description</name>
   <version>0.0.0</version>
   <description>機体の URDF（xacro）と rviz の表示 launch</description>
-  <maintainer email="kota0314yama@gmail.com">kota0314</maintainer>
+  <maintainer email="rabbits-robotics@example.com">Rabbits Robotics</maintainer>
   <license>MIT</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
