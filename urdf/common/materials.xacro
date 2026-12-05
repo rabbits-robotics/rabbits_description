@@ -1,38 +1,25 @@
 <?xml version="1.0"?>
-<!-- 機体をまたいで使う色の定義 -->
+<!-- 機体をまたいで使う色の定義。
+     引数 tint:="R G B"（0〜1 を 3 つ）を付けると、全部の色がその 1 色（アルファ 1.0）になる。空なら下の色のまま -->
 <robot xmlns:xacro="http://ros.org/wiki/xacro">
-  <material name="rabbits_grey">
-    <color rgba="0.55 0.55 0.6 1.0" />
-  </material>
-  <material name="rabbits_blue">
-    <color rgba="0.2 0.4 0.9 1.0" />
-  </material>
-  <material name="rabbits_orange">
-    <color rgba="0.95 0.55 0.1 1.0" />
-  </material>
-  <material name="rabbits_dark">
-    <color rgba="0.15 0.15 0.15 1.0" />
-  </material>
+  <xacro:arg name="tint" default="" />
+  <xacro:property name="tint" value="$(arg tint)" />
+  <xacro:macro name="rabbits_material" params="name rgba">
+    <material name="${name}">
+      <color rgba="${(str(tint) + ' 1.0') if str(tint) else rgba}" />
+    </material>
+  </xacro:macro>
+
+  <xacro:rabbits_material name="rabbits_grey" rgba="0.55 0.55 0.6 1.0" />
+  <xacro:rabbits_material name="rabbits_blue" rgba="0.2 0.4 0.9 1.0" />
+  <xacro:rabbits_material name="rabbits_orange" rgba="0.95 0.55 0.1 1.0" />
+  <xacro:rabbits_material name="rabbits_dark" rgba="0.15 0.15 0.15 1.0" />
   <!-- 部品の種類ごとの色分け用。Fusion 360 のコンポーネント色循環のような淡い色 -->
-  <material name="rabbits_pale_blue">
-    <color rgba="0.60 0.76 0.93 1.0" />
-  </material>
-  <material name="rabbits_pale_green">
-    <color rgba="0.66 0.85 0.66 1.0" />
-  </material>
-  <material name="rabbits_pale_orange">
-    <color rgba="0.96 0.80 0.56 1.0" />
-  </material>
-  <material name="rabbits_pale_purple">
-    <color rgba="0.80 0.72 0.90 1.0" />
-  </material>
-  <material name="rabbits_pale_yellow">
-    <color rgba="0.95 0.90 0.62 1.0" />
-  </material>
-  <material name="rabbits_pale_grey">
-    <color rgba="0.78 0.78 0.80 1.0" />
-  </material>
-  <material name="rabbits_mid_grey">
-    <color rgba="0.35 0.35 0.38 1.0" />
-  </material>
+  <xacro:rabbits_material name="rabbits_pale_blue" rgba="0.60 0.76 0.93 1.0" />
+  <xacro:rabbits_material name="rabbits_pale_green" rgba="0.66 0.85 0.66 1.0" />
+  <xacro:rabbits_material name="rabbits_pale_orange" rgba="0.96 0.80 0.56 1.0" />
+  <xacro:rabbits_material name="rabbits_pale_purple" rgba="0.80 0.72 0.90 1.0" />
+  <xacro:rabbits_material name="rabbits_pale_yellow" rgba="0.95 0.90 0.62 1.0" />
+  <xacro:rabbits_material name="rabbits_pale_grey" rgba="0.78 0.78 0.80 1.0" />
+  <xacro:rabbits_material name="rabbits_mid_grey" rgba="0.35 0.35 0.38 1.0" />
 </robot>

@@ -9,7 +9,7 @@
 | 置き場 | 内容 |
 |---|---|
 | `urdf/機体名/` / `meshes/機体名/` | 機体ごとの URDF とメッシュ。`proto1`（オムニ 4 輪 + 砲塔 Yaw / Pitch）、`gamma`（脚 4 本 + 首 Yaw / Pitch + カメラ） |
-| `urdf/common/` | 機体をまたいで使うもの（色の定義） |
+| `urdf/common/` | 機体をまたいで使うもの（色の定義）。xacro の引数 `tint:="R G B"`（0〜1 を 3 つ）を付けると、全リンクをその 1 色で描く |
 | `config/gamma_linkage.yaml` | gamma の脚リンクと首の寸法。xacro とノードが読む |
 | `linkage_state_publisher` | gamma の脚の派生関節を計算して足すノード（ミキサー） |
 | ライブラリ `rabbits_description::rabbits_description` | `gamma_linkage.yaml` の読み込みと、4 輪の接地点から胴体の置き方を求める計算。rabbits_sim と rabbits_gui も使う |
